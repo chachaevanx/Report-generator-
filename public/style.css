@@ -1,0 +1,240 @@
+:root {
+  --primary: #123b63;
+  --primary-dark: #0b2945;
+  --accent: #16a085;
+  --background: #f3f6fa;
+  --surface: #ffffff;
+  --text: #263445;
+  --muted: #687789;
+  --border: #dce4ed;
+  --danger: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: white;
+  padding: 32px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 5vw, 38px);
+}
+
+header p {
+  margin: 0;
+  color: #e3edf7;
+}
+
+main {
+  width: min(950px, 94%);
+  margin: 28px auto;
+}
+
+form,
+#reportSection {
+  background: var(--surface);
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(20, 45, 70, 0.05);
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--primary);
+  margin-top: 26px;
+}
+
+.form-section {
+  margin-bottom: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #b5d8f5;
+  border-color: var(--primary);
+}
+
+input[type="file"] {
+  padding: 10px;
+  background: #f8fafc;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+small,
+.help-text {
+  color: var(--muted);
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  margin: 8px 8px 8px 0;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#generateButton {
+  background: var(--accent);
+  width: 100%;
+  margin-top: 16px;
+}
+
+#generateButton:hover {
+  background: #117864;
+}
+
+#downloadWord {
+  background: #2167a5;
+}
+
+#downloadPDF {
+  background: #a93226;
+}
+
+#loadingMessage {
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+  padding: 15px;
+}
+
+#errorMessage {
+  color: var(--danger);
+  background: #fdecea;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#reportSection {
+  overflow-wrap: anywhere;
+}
+
+#reportPreview {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  min-height: 250px;
+  white-space: normal;
+}
+
+#reportPreview h1,
+#reportPreview h2,
+#reportPreview h3 {
+  color: var(--primary);
+  margin-top: 22px;
+}
+
+#reportPreview p {
+  margin: 10px 0;
+}
+
+#reportPreview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+
+#reportPreview th,
+#reportPreview td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+#reportPreview ul,
+#reportPreview ol {
+  padding-left: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  main {
+    width: 96%;
+    margin: 14px auto;
+  }
+
+  form,
+  #reportSection {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
