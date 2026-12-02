@@ -1,22 +1,25 @@
+
 {
   "name": "chacha-ai-lab-report-generator",
   "version": "1.0.0",
-  "description": "AI-powered laboratory report generator",
-  "type": "module",
+  "private": true,
+  "description": "AI-powered laboratory report generation system",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
-    "docx": "^9.5.1",
     "dotenv": "^16.4.7",
+    "docx": "^9.5.1",
     "express": "^5.1.0",
-    "express-rate-limit": "^8.1.0",
-    "helmet": "^8.1.0",
+    "mammoth": "^1.9.0",
     "multer": "^2.0.2",
-    "openai": "^6.0.0",
+    "openai": "^5.20.0",
     "pdfkit": "^0.17.2",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "xlsx": "^0.18.5"
   }
 }
