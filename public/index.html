@@ -1,906 +1,698 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#073f49">
-<meta name="description" content="Chacha AI Laboratory Report Generator">
-<title>Chacha AI | Laboratory Report Generator</title>
-
-<style>
-:root {
-  --primary:#087f8c;
-  --dark:#073f49;
-  --accent:#13b9a6;
-  --bg:#f2f7f8;
-  --white:#fff;
-  --text:#18343a;
-  --muted:#73858a;
-  --border:#dfeaec;
-  --shadow:0 8px 28px rgba(15,65,75,.07);
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-
-.app{display:flex;min-height:100vh}
-
-/* SIDEBAR */
-
-.sidebar{
-  width:250px;
-  background:var(--dark);
-  color:white;
-  padding:25px 17px;
-  display:flex;
-  flex-direction:column;
-  flex-shrink:0;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:40px;
-}
-
-.brand-icon{
-  width:43px;height:43px;
-  border-radius:13px;
-  background:var(--accent);
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  font-weight:bold;
-}
-
-.brand h2{font-size:17px}
-.brand small{font-size:10px;color:#c3dadd}
-
-.nav-label{
-  font-size:10px;
-  letter-spacing:1.5px;
-  color:#9ebcc1;
-  margin:12px 10px;
-}
-
-.nav-link{
-  display:block;
-  color:#d8e9eb;
-  text-decoration:none;
-  padding:13px 12px;
-  border-radius:9px;
-  font-size:13px;
-  margin-bottom:5px;
-}
-
-.nav-link:hover,.nav-link.active{
-  background:rgba(255,255,255,.13);
-  color:white;
-}
-
-.sidebar-footer{
-  margin-top:auto;
-  border-top:1px solid rgba(255,255,255,.15);
-  padding-top:18px;
-  font-size:11px;
-  color:#c3dadd;
-  line-height:1.8;
-}
-
-/* MAIN */
-
-.main{flex:1;min-width:0}
-
-.topbar{
-  background:white;
-  border-bottom:1px solid var(--border);
-  padding:17px 28px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.topbar h2{font-size:19px}
-.topbar p{font-size:12px;color:var(--muted);margin-top:5px}
-
-.top-status{
-  background:#e5f6f3;
-  color:#087568;
-  padding:10px 14px;
-  border-radius:30px;
-  font-size:11px;
-  font-weight:bold;
-}
-
-.menu-button{
-  display:none;
-  background:none;
-  border:0;
-  font-size:25px;
-  color:var(--dark);
-}
-
-.content{
-  max-width:1350px;
-  margin:auto;
-  padding:28px;
-}
-
-.hero{
-  background:linear-gradient(115deg,#073f49,#087f8c,#13b9a6);
-  padding:30px;
-  border-radius:17px;
-  color:white;
-  margin-bottom:23px;
-}
-
-.hero h1{font-size:26px;margin-bottom:10px}
-.hero p{
-  font-size:13px;
-  line-height:1.8;
-  max-width:720px;
-  color:#e5ffff;
-}
-
-.hero-tag{
-  display:inline-block;
-  background:rgba(255,255,255,.17);
-  border-radius:30px;
-  padding:8px 13px;
-  font-size:10px;
-  margin-top:16px;
-  letter-spacing:1px;
-}
-
-/* PROGRESS */
-
-.progress-panel{
-  background:white;
-  padding:19px;
-  border:1px solid var(--border);
-  border-radius:13px;
-  margin-bottom:22px;
-  box-shadow:var(--shadow);
-}
-
-.progress-head{
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  margin-bottom:12px;
-}
-
-.progress-track{
-  background:#e9f0f1;
-  height:8px;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-fill{
-  width:0%;
-  height:100%;
-  background:var(--accent);
-  transition:.3s;
-}
-
-/* STATISTICS */
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-bottom:25px;
-}
-
-.stat{
-  background:white;
-  padding:18px;
-  border-radius:13px;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow);
-}
-
-.stat-icon{
-  width:38px;height:38px;
-  background:#e5f6f3;
-  color:var(--primary);
-  display:grid;
-  place-items:center;
-  border-radius:10px;
-  font-size:19px;
-  margin-bottom:12px;
-}
-
-.stat strong{font-size:21px;display:block}
-.stat small{font-size:11px;color:var(--muted)}
-
-/* SECTION */
-
-.section-heading{margin:28px 0 15px}
-.section-heading h2{font-size:18px}
-.section-heading p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-}
-
-.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:24px;
-  box-shadow:var(--shadow);
-  margin-bottom:20px;
-}
-
-.panel-title{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-size:15px;
-  font-weight:bold;
-  margin-bottom:21px;
-}
-
-.panel-title span{
-  width:34px;height:34px;
-  display:grid;
-  place-items:center;
-  background:#e5f6f3;
-  color:var(--primary);
-  border-radius:10px;
-}
-
-.panel-description{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-  margin-top:-12px;
-  margin-bottom:20px;
-}
-
-/* FORM */
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  min-width:0;
-}
-
-.field.full{grid-column:1/-1}
-
-label{
-  font-size:12px;
-  font-weight:bold;
-  color:#36555c;
-}
-
-.required{color:#d94e4e}
-
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:#fbfdfd;
-  color:var(--text);
-  font-size:13px;
-  outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(8,127,140,.08);
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-  line-height:1.7;
-}
-
-.help{
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-/* UPLOADS */
-
-.upload-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-
-.upload-box{
-  border:1.5px dashed #a8c8cc;
-  border-radius:12px;
-  padding:19px;
-  text-align:center;
-  background:#f9fcfc;
-}
-
-.upload-box:hover{
-  border-color:var(--primary);
-  background:#f0fafa;
-}
-
-.upload-icon{font-size:27px;margin-bottom:9px}
-.upload-box h4{font-size:13px;margin-bottom:7px}
-.upload-box p{
-  font-size:11px;
-  line-height:1.6;
-  color:var(--muted);
-}
-
-.upload-box input{
-  margin-top:12px;
-  font-size:11px;
-  padding:8px;
-  background:white;
-}
-
-.file-list{
-  font-size:11px;
-  color:var(--primary-dark);
-  margin-top:9px;
-  overflow-wrap:anywhere;
-  line-height:1.6;
-}
-
-.info-note{
-  background:#fff8e8;
-  border:1px solid #f1e4c2;
-  color:#795d29;
-  padding:13px;
-  border-radius:9px;
-  font-size:11px;
-  line-height:1.7;
-  margin-top:15px;
-}
-
-/* CHECKBOXES */
-
-.check-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.check-item{
-  display:flex;
-  gap:9px;
-  align-items:flex-start;
-  font-size:12px;
-  line-height:1.5;
-  color:#36555c;
-}
-
-.check-item input{
-  width:16px;
-  height:16px;
-  margin-top:1px;
-  flex-shrink:0;
-}
-
-/* TABLE */
-
-.table-wrap{overflow-x:auto}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:450px;
-}
-
-th,td{
-  border:1px solid var(--border);
-  padding:9px;
-  text-align:left;
-  font-size:12px;
-}
-
-th{background:#edf7f7}
-td input{
-  border:0;
-  padding:7px;
-  min-width:80px;
-  background:transparent;
-}
-
-.small-button{
-  border:0;
-  padding:9px 13px;
-  border-radius:8px;
-  background:#e6f5f3;
-  color:var(--primary-dark);
-  font-size:11px;
-  font-weight:bold;
-  margin-top:12px;
-}
-
-/* BUTTONS */
-
-.btn{
-  border:0;
-  border-radius:9px;
-  padding:13px 18px;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.btn-primary{background:var(--primary);color:white}
-.btn-primary:hover{background:var(--dark)}
-.btn-light{background:#e7f5f4;color:var(--primary-dark)}
-.btn-danger{background:#fff0f0;color:#a83232}
-
-.btn:disabled{opacity:.55;cursor:not-allowed}
-
-.action-row{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:18px;
-}
-
-/* REPORT */
-
-.report-section{display:none}
-
-.report-toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-
-.report-actions{display:flex;gap:8px;flex-wrap:wrap}
-
-.report-paper{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  min-height:400px;
-  padding:40px;
-  line-height:1.8;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-
-.report-paper h1,.report-paper h2,.report-paper h3{
-  color:#164c55;
-  margin:20px 0 10px;
-}
-
-.report-paper p{margin-bottom:12px}
-.report-paper table{margin:15px 0}
-.report-paper:focus{outline:2px solid var(--primary)}
-
-.status{
-  margin-top:13px;
-  font-size:12px;
-  color:var(--primary-dark);
-  line-height:1.7;
-}
-
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:11px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px){
-  .sidebar{
-    position:fixed;
-    top:0;bottom:0;left:-260px;
-    z-index:100;
-    transition:.25s;
-  }
-  .sidebar.open{left:0}
-  .menu-button{display:block}
-  .content{padding:17px}
-  .topbar{padding:15px 17px}
-}
-
-@media(max-width:600px){
-  .stats{grid-template-columns:1fr}
-  .form-grid,.upload-grid,.check-grid{grid-template-columns:1fr}
-  .panel{padding:17px}
-  .hero{padding:23px}
-  .hero h1{font-size:21px}
-  .top-status{display:none}
-  .report-paper{padding:18px}
-  .action-row .btn{width:100%}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087e8b">
+
+    <meta name="description" content="Chacha AI Laboratory Report Generator for scientific and engineering practical reports.">
+
+    <title>Chacha AI | Laboratory Report Generator</title>
+
+    <style>
+        :root {
+            --primary: #087e8b;
+            --dark: #073b4c;
+            --light: #e9f7f8;
+            --background: #f3f7fa;
+            --text: #263746;
+            --muted: #71818d;
+            --border: #dce6eb;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--dark), var(--primary));
+            color: white;
+            padding: 35px 18px;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .brand {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #bdeef0;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: clamp(24px, 5vw, 36px);
+            line-height: 1.25;
+        }
+
+        header p {
+            margin-top: 12px;
+            color: #e0f6f7;
+            max-width: 650px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 15px;
+        }
+
+        .intro {
+            margin-bottom: 22px;
+        }
+
+        .intro h2 {
+            font-size: 23px;
+            color: var(--dark);
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .progress-card {
+            background: white;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 15px #183b4b0b;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #e7eff2;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 23px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px #183b4b0d;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .number {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--light);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field {
+            min-width: 0;
+            margin-bottom: 15px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .required {
+            color: #d34c4c;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #b4e3e5;
+            border-color: var(--primary);
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            background: #f8fcfd;
+        }
+
+        .upload-box {
+            padding: 16px;
+            border: 2px dashed #b5d1d7;
+            border-radius: 10px;
+            background: #f8fcfd;
+        }
+
+        .help {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .notice {
+            padding: 13px;
+            background: #fff8e8;
+            border-left: 4px solid #e4a72b;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #70551c;
+            margin-top: 12px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+
+        .checkbox-row input {
+            width: auto;
+            margin-top: 4px;
+        }
+
+        .button {
+            display: inline-block;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 19px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .secondary {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .danger {
+            background: #fff0f0;
+            color: #b53e3e;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .measurement-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+
+        .measurement-table th,
+        .measurement-table td {
+            border: 1px solid var(--border);
+            padding: 8px;
+            text-align: left;
+        }
+
+        .measurement-table th {
+            background: var(--light);
+            font-size: 12px;
+        }
+
+        .measurement-table input {
+            min-width: 75px;
+            border: none;
+            padding: 7px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        #resultSection {
+            display: none;
+        }
+
+        #preview {
+            min-height: 250px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        #preview:focus {
+            outline: 2px solid #b4e3e5;
+        }
+
+        .status {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: #d8e9ec;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .section-heading h2 {
+                font-size: 16px;
+            }
+
+            .actions .button {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            header,
+            footer,
+            form,
+            .progress-card,
+            .intro,
+            .preview-actions,
+            .preview-help {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            #resultSection {
+                display: block !important;
+                box-shadow: none;
+                border: none;
+            }
+
+            #preview {
+                border: none;
+                padding: 0;
+            }
+
+            .card {
+                box-shadow: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="app">
-
-<aside class="sidebar" id="sidebar">
-
-  <div class="brand">
-    <div class="brand-icon">C</div>
-    <div>
-      <h2>CHACHA AI</h2>
-      <small>LAB REPORT SYSTEM</small>
+<header>
+    <div class="header-content">
+        <div class="brand">CHACHA AI LABORATORY</div>
+        <h1>Laboratory Report Generator</h1>
+        <p>
+            Organise your practical instructions, experimental readings
+            and supporting documents into a structured laboratory report.
+        </p>
     </div>
-  </div>
-
-  <div class="nav-label">MAIN WORKSPACE</div>
-  <a class="nav-link active" href="#">▦ Dashboard</a>
-  <a class="nav-link" href="#student">♙ Student Information</a>
-  <a class="nav-link" href="#experiment">⚗ Experiment Details</a>
-  <a class="nav-link" href="#documents">▤ Document Uploads</a>
-  <a class="nav-link" href="#observations">▥ Experimental Data</a>
-  <a class="nav-link" href="#settings">⚙ Report Settings</a>
-  <a class="nav-link" href="#preview">▧ Report Preview</a>
-
-  <div class="sidebar-footer">
-    <strong>CHACHA AI LAB</strong><br>
-    Intelligent scientific reporting<br>
-    Version 2.0
-  </div>
-
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px">
-    <button class="menu-button" onclick="toggleMenu()">☰</button>
-    <div>
-      <h2>Laboratory Report Workspace</h2>
-      <p>Prepare, generate and review your laboratory reports</p>
-    </div>
-  </div>
-  <div class="top-status">● REPORT WORKSPACE</div>
 </header>
 
-<div class="content">
+<main class="container">
 
-<section class="hero">
-  <h1>Chacha AI Laboratory Report Generator</h1>
-  <p>
-    Transform your practical manuals, experimental measurements,
-    supporting documents and observations into structured,
-    professional scientific and engineering laboratory reports.
-  </p>
-  <div class="hero-tag">ENGINEERING • SCIENCE • RESEARCH</div>
-</section>
-
-<section class="progress-panel">
-  <div class="progress-head">
-    <strong>Report completion checklist</strong>
-    <span id="progressText">0% completed</span>
-  </div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-</section>
-
-<section class="stats">
-  <div class="stat">
-    <div class="stat-icon">▤</div>
-    <strong id="reportCount">0</strong>
-    <small>Reports generated this session</small>
-  </div>
-  <div class="stat">
-    <div class="stat-icon">↑</div>
-    <strong id="fileCount">0</strong>
-    <small>Documents selected</small>
-  </div>
-  <div class="stat">
-    <div class="stat-icon">✓</div>
-    <strong>Editable</strong>
-    <small>Review before submission</small>
-  </div>
-</section>
-
-<form id="reportForm">
-
-<!-- STUDENT DETAILS -->
-
-<div class="section-heading" id="student">
-  <h2>01. Student identification</h2>
-  <p>Provide the correct information for your laboratory report.</p>
-</div>
-
-<section class="panel">
-
-  <div class="panel-title"><span>♙</span> Student and Institution Details</div>
-
-  <div class="form-grid">
-
-    <div class="field">
-      <label>Student Full Name <span class="required">*</span></label>
-      <input name="studentName" required placeholder="Enter your full name">
+    <div class="intro">
+        <h2>Report Workspace</h2>
+        <p>Complete the information below to prepare your laboratory report.</p>
     </div>
 
-    <div class="field">
-      <label>Registration / Admission Number <span class="required">*</span></label>
-      <input name="registrationNumber" required placeholder="Enter registration number">
+    <div class="progress-card">
+        <div class="progress-top">
+            <strong>Form completion</strong>
+            <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
     </div>
 
-    <div class="field">
-      <label>University / Institution <span class="required">*</span></label>
-      <input name="institution" required placeholder="Institution name">
-    </div>
+    <form id="reportForm">
 
-    <div class="field">
-      <label>Faculty / School</label>
-      <input name="faculty" placeholder="Faculty or school">
-    </div>
+        <section class="card">
+            <div class="section-heading">
+                <div class="number">01</div>
+                <h2>Student Information</h2>
+            </div>
 
-    <div class="field">
-      <label>Department <span class="required">*</span></label>
-      <input name="department" required placeholder="Department">
-    </div>
+            <div class="grid">
 
-    <div class="field">
-      <label>Course / Programme <span class="required">*</span></label>
-      <input name="course" required placeholder="Course or programme">
-    </div>
+                <div class="field">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" name="studentName" required>
+                </div>
 
-    <div class="field">
-      <label>Academic Level</label>
-      <select name="academicLevel">
-        <option value="">Select level</option>
-        <option>Certificate</option>
-        <option>Diploma</option>
-        <option>Undergraduate</option>
-        <option>Postgraduate</option>
-        <option>Masters</option>
-        <option>PhD</option>
-      </select>
-    </div>
+                <div class="field">
+                    <label>Registration Number <span class="required">*</span></label>
+                    <input type="text" name="registration" required>
+                </div>
 
-    <div class="field">
-      <label>Year of Study</label>
-      <select name="yearOfStudy">
-        <option value="">Select year</option>
-        <option>First Year</option>
-        <option>Second Year</option>
-        <option>Third Year</option>
-        <option>Fourth Year</option>
-        <option>Fifth Year</option>
-        <option>Other</option>
-      </select>
-    </div>
+                <div class="field">
+                    <label>Institution <span class="required">*</span></label>
+                    <input type="text" name="institution" required>
+                </div>
 
-    <div class="field">
-      <label>Unit / Course Code</label>
-      <input name="subject" placeholder="e.g. EEE 320">
-    </div>
+                <div class="field">
+                    <label>Faculty / School</label>
+                    <input type="text" name="faculty">
+                </div>
 
-    <div class="field">
-      <label>Unit / Subject Name</label>
-      <input name="unitName" placeholder="Enter unit name">
-    </div>
+                <div class="field">
+                    <label>Department</label>
+                    <input type="text" name="department">
+                </div>
 
-    <div class="field">
-      <label>Lecturer / Supervisor</label>
-      <input name="lecturer" placeholder="Lecturer's name">
-    </div>
+                <div class="field">
+                    <label>Course / Programme</label>
+                    <input type="text" name="course">
+                </div>
 
-    <div class="field">
-      <label>Laboratory Group / Class</label>
-      <input name="labGroup" placeholder="Enter group or class">
-    </div>
+                <div class="field">
+                    <label>Academic Year / Level</label>
+                    <input type="text" name="year">
+                </div>
 
-  </div>
-</section>
+                <div class="field">
+                    <label>Unit Code / Subject</label>
+                    <input type="text" name="unit">
+                </div>
 
-<!-- EXPERIMENT DETAILS -->
+            </div>
+        </section>
 
-<div class="section-heading" id="experiment">
-  <h2>02. Experiment information</h2>
-  <p>Describe the practical experiment and its academic requirements.</p>
-</div>
+        <section class="card">
+            <div class="section-heading">
+                <div class="number">02</div>
+                <h2>Experiment Information</h2>
+            </div>
 
-<section class="panel">
+            <div class="grid">
 
-  <div class="panel-title"><span>⚗</span> Experiment Details</div>
+                <div class="field full">
+                    <label>Experiment Title <span class="required">*</span></label>
+                    <input type="text" name="title" required>
+                </div>
 
-  <div class="form-grid">
+                <div class="field">
+                    <label>Lecturer / Instructor</label>
+                    <input type="text" name="lecturer">
+                </div>
 
-    <div class="field full">
-      <label>Experiment Title <span class="required">*</span></label>
-      <input name="experimentTitle" required
-        placeholder="Enter the complete title of the experiment">
-    </div>
+                <div class="field">
+                    <label>Laboratory Group</label>
+                    <input type="text" name="group">
+                </div>
 
-    <div class="field">
-      <label>Experiment Number</label>
-      <input name="experimentNumber" placeholder="e.g. Practical 01">
-    </div>
+                <div class="field">
+                    <label>Experiment Date</label>
+                    <input type="date" name="experimentDate">
+                </div>
 
-    <div class="field">
-      <label>Experiment Date</label>
-      <input name="experimentDate" type="date">
-    </div>
+                <div class="field">
+                    <label>Submission Date</label>
+                    <input type="date" name="submissionDate">
+                </div>
 
-    <div class="field">
-      <label>Submission Date</label>
-      <input name="submissionDate" type="date">
-    </div>
+                <div class="field full">
+                    <label>Experiment Objectives <span class="required">*</span></label>
+                    <textarea name="objectives" required
+                        placeholder="Enter the objectives of the experiment."></textarea>
+                </div>
 
-    <div class="field">
-      <label>Laboratory Location</label>
-      <input name="labLocation" placeholder="Laboratory name or room">
-    </div>
+                <div class="field full">
+                    <label>Lecturer's Instructions</label>
+                    <textarea name="instructions"
+                        placeholder="Enter specific instructions for preparing the report."></textarea>
+                </div>
 
-    <div class="field full">
-      <label>Experiment Objectives</label>
-      <textarea name="objectives"
-        placeholder="Enter the aims and objectives of the practical experiment..."></textarea>
-    </div>
+            </div>
+        </section>
 
-    <div class="field full">
-      <label>Background / Experiment Description</label>
-      <textarea name="background"
-        placeholder="Describe the purpose, principles or background of the experiment..."></textarea>
-    </div>
+        <section class="card">
+            <div class="section-heading">
+                <div class="number">03</div>
+                <h2>Laboratory Documents</h2>
+            </div>
 
-    <div class="field full">
-      <label>Lecturer's Specific Instructions</label>
-      <textarea name="lecturerInstructions"
-        placeholder="Enter special instructions, required format, marking criteria or other requirements..."></textarea>
-    </div>
+            <div class="field">
+                <label>Practical / Laboratory Manual <span class="required">*</span></label>
+                <div class="upload-box">
+                    <input type="file" id="manual" name="manual"
+                        accept=".pdf,.doc,.docx,.txt" required>
+                    <p class="help">Upload the practical manual containing the experiment procedure and requirements.</p>
+                </div>
+            </div>
 
-  </div>
-</section>
+            <div class="field">
+                <label>Experimental Data <span class="required">*</span></label>
+                <div class="upload-box">
+                    <input type="file" id="data" name="data"
+                        accept=".pdf,.doc,.docx,.txt,.csv,.xls,.xlsx" required>
+                    <p class="help">Upload your actual measurements, readings or laboratory data sheet.</p>
+                </div>
+            </div>
 
-<!-- DOCUMENT UPLOAD -->
+            <div class="field">
+                <label>Supporting Documents and Images</label>
+                <div class="upload-box">
+                    <input type="file" id="supporting" name="supporting"
+                        accept=".pdf,.doc,.docx,.txt,.csv,.xls,.xlsx,.png,.jpg,.jpeg" multiple>
+                    <p class="help">Optional: circuit diagrams, photographs, screenshots and additional references.</p>
+                </div>
+            </div>
 
-<div class="section-heading" id="documents">
-  <h2>03. Upload supporting materials</h2>
-  <p>Provide the source materials that the AI must use when preparing the report.</p>
-</div>
+            <div class="notice">
+                Uploading files in this frontend does not yet mean their contents
+                have been analysed. Backend integration is required for document analysis.
+            </div>
+        </section>
 
-<section class="panel">
+        <section class="card">
+            <div class="section-heading">
+                <div class="number">04</div>
+                <h2>Experimental Data and Observations</h2>
+            </div>
 
-  <div class="panel-title"><span>↑</span> Laboratory Documents and Files</div>
+            <div class="field">
+                <label>Measurement Table</label>
 
-  <p class="panel-description">
-    The practical manual and experimental data are required.
-    Supporting materials help improve the accuracy and completeness of the report.
-  </p>
+                <div class="table-wrap">
+                    <table class="measurement-table" id="measurementTable">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Measured Value</th>
+                                <th>Unit</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" placeholder="Parameter"></td>
+                                <td><input type="text" placeholder="Value"></td>
+                                <td><input type="text" placeholder="Unit"></td>
+                                <td><input type="text" placeholder="Notes"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-  <div class="upload-grid">
+                <button type="button" class="button secondary" id="addRow">
+                    + Add Measurement
+                </button>
+            </div>
 
-    <div class="upload-box">
-      <div class="upload-icon">📘</div>
-      <h4>Practical / Laboratory Manual <span class="required">*</span></h4>
-      <p>Upload the official experiment instructions or laboratory manual.</p>
-      <input type="file" id="manualFiles" accept=".pdf,.doc,.docx,.txt" required>
-      <div class="file-list" id="manualList">No manual selected</div>
-    </div>
+            <div class="field">
+                <label>Experimental Observations</label>
+                <textarea name="observations"
+                    placeholder="Describe what you observed during the practical experiment."></textarea>
+            </div>
 
-    <div class="upload-box">
-      <div class="upload-icon">📊</div>
-      <h4>Experimental Data <span class="required">*</span></h4>
-      <p>Upload measurement tables, Excel files, CSV data or recorded readings.</p>
-      <input type="file" id="dataFiles" accept=".pdf,.doc,.docx,.txt,.xls,.xlsx,.csv" multiple required>
-      <div class="file-list" id="dataList">No data selected</div>
-    </div>
+            <div class="field">
+                <label>Challenges and Sources of Error</label>
+                <textarea name="errors"
+                    placeholder="Describe limitations, challenges and possible sources of error."></textarea>
+            </div>
 
-    <div class="upload-box">
-      <div class="upload-icon">📄</div>
-      <h4>Supporting Documents</h4>
-      <p>Reference materials, additional instructions and technical documents.</p>
-      <input type="file" id="supportFiles" accept=".pdf,.doc,.docx,.txt,.xls,.xlsx,.csv" multiple>
-      <div class="file-list" id="supportList">No supporting files selected</div>
-    </div>
+            <div class="field">
+                <label>Additional Experimental Information</label>
+                <textarea name="additional"
+                    placeholder="Enter any other relevant information."></textarea>
+            </div>
+        </section>
 
-    <div class="upload-box">
-      <div class="upload-icon">🖼️</div>
-      <h4>Images, Diagrams and Waveforms</h4>
-      <p>Upload circuit diagrams, experimental photographs, oscilloscope screenshots and figures.</p>
-      <input type="file" id="imageFiles" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple>
-      <div class="file-list" id="imageList">No images selected</div>
-    </div>
+        <section class="card">
+            <div class="section-heading">
+                <div class="number">05</div>
+                <h2>Technical Analysis Requirements</h2>
+            </div>
 
-  </div>
+            <p class="help">Select the analysis required for your experiment.</p>
 
-  <div class="info-note">
-    Important: Upload original experimental readings wherever possible.
-    The AI must not invent missing readings, results, measurements or observations.
-    Files are subject to the backend's upload size and file-type restrictions.
-  </div>
+            <label class="checkbox-row">
+                <input type="checkbox" name="analysis" value="Mathematical calculations">
+                <span>Mathematical calculations and equations</span>
+            </label>
 
-</section>
+            <label class="checkbox-row">
+                <input type="checkbox" name="analysis" value="Graphs and plots">
+                <span>Graphs, plots and waveform analysis</span>
+            </label>
 
-<!-- EXPERIMENTAL DATA -->
+            <label class="checkbox-row">
+                <input type="checkbox" name="analysis" value="Percentage error">
+                <span>Percentage error and uncertainty analysis</span>
+            </label>
 
-<div class="section-heading" id="observations">
-  <h2>04. Experimental observations and measurements</h2>
-  <p>Enter actual readings where applicable. You can also upload data files above.</p>
-</div>
+            <label class="checkbox-row">
+                <input type="checkbox" name="analysis" value="Theoretical versus experimental comparison">
+                <span>Theoretical versus experimental comparison</span>
+            </label>
 
-<section class="panel">
+            <label class="checkbox-row">
+                <input type="checkbox" name="analysis" value="Circuit or equipment analysis">
+                <span>Circuit, apparatus or equipment analysis</span>
+            </label>
 
-  <div class="panel-title"><span>▥</span> Measurement Table</div>
+            <label class="checkbox-row">
+                <input type="checkbox" name="analysis" value="Scientific interpretation">
+                <span>Scientific interpretation of results</span>
+            </label>
+        </section>
 
-  <div class="form-grid">
-    <div class="field">
-      <label>Measurement Description</label>
-      <input name="measurementDescription" placeholder="e.g. Input and output voltage">
-    </div>
+        <section class="card">
+            <div class="section-heading">
+                <div class="number">06</div>
+                <h2>Report Formatting</h2>
+            </div>
 
-    <div class="field">
-      <label>Units</label>
-      <input name="measurementUnits" placeholder="e.g. V, A, Hz, Ω">
-    </div>
-  </div>
+            <div class="grid">
 
-  <br>
+                <div class="field">
+                    <label>Referencing Style</label>
+                    <select name="referencing">
+                        <option value="IEEE">IEEE</option>
+                        <option value="APA">APA</option>
+                        <option value="Harvard">Harvard</option>
+                        <option value="As instructed">As instructed</option>
+                    </select>
+                </div>
 
-  <div class="table-wrap">
-    <table id="measurementTable">
-      <thead>
-        <tr>
-          <th>No.</th>
-          <th>Measured Quantity</th>
-          <th>Reading</th>
-          <th>Unit</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td><input placeholder="Quantity"></td>
-          <td><input placeholder="Value"></td>
-          <td><input placeholder="Unit"></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td><input placeholder="Quantity"></td>
-          <td><input placeholder="Value"></td>
-          <td><input placeholder="Unit"></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td><input placeholder="Quantity"></td>
-          <td><input placeholder="Value"></td>
-          <td><input placeholder="Unit"></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+                <div class="field">
+                    <label>Report Length</label>
+                    <select name="length">
+                        <option value="Standard">Standard academic report</option>
+                        <option value="Detailed">Detailed report</option>
+                        <option value="Concise">Concise report</option>
+                    </select>
+                </div>
 
-  <button type="button" class="small-button" onclick="addMeasurementRow()">
-    + Add measurement row
-  </button>
-
-  <div class="form-grid" style="margin-top:22px">
-
-    <div class="field full">
-      <label>Experimental Observations</label>
-      <textarea name="observations"
-        placeholder="Describe what you observed during the experiment. Include actual behaviour, instru
+                <div class="field">
+                    <label>Font</label>
+                    <select name="font">
+                        <option>Times New Roman</op
