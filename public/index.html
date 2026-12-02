@@ -1,0 +1,1122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf8f7">
+<title>Chacha AI | Lab Report Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --teal: #078b89;
+  --teal-dark: #056b70;
+  --teal-light: #d9f4f0;
+  --bg: #edf8f7;
+  --white: #ffffff;
+  --text: #172c35;
+  --muted: #71838a;
+  --border: #e1eeec;
+  --orange: #f4a64d;
+  --blue: #4d9de0;
+  --shadow: 0 12px 35px rgba(30, 105, 105, .09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #e8f7f5, #f7fbfa);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  background: rgba(255,255,255,.76);
+  border-right: 1px solid rgba(255,255,255,.9);
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  backdrop-filter: blur(20px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 8px 38px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0caaa3, #086b76);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 5px 15px #0caaa344;
+}
+
+.brand h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+}
+
+.nav-title {
+  color: #91a3a7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  padding: 0 12px 12px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #53686f;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-link span {
+  font-size: 19px;
+  width: 23px;
+  text-align: center;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(110deg, #087e80, #0aa5a0);
+  color: white;
+  box-shadow: 0 6px 15px #078b8930;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.help-box {
+  padding: 17px;
+  background: #e9f7f5;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.help-box h4 {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.help-box p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.help-box a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--teal-dark);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding: 17px 5px 0;
+}
+
+.avatar {
+  height: 37px;
+  width: 37px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #c9efeb;
+  color: var(--teal-dark);
+  font-weight: 800;
+}
+
+.profile strong {
+  font-size: 12px;
+  display: block;
+}
+
+.profile small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* MAIN */
+
+.main {
+  width: calc(100% - 245px);
+  margin-left: 245px;
+  padding: 25px 30px;
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.search {
+  background: rgba(255,255,255,.8);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 11px 17px;
+  width: min(350px, 55%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.search input {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  width: 100%;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ai-pill {
+  padding: 10px 16px;
+  background: #e0f5f1;
+  color: #087b78;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* WELCOME */
+
+.welcome {
+  background: linear-gradient(110deg, #ffffffed, #e2f8f4);
+  border: 1px solid white;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 27px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.robot {
+  width: 65px;
+  height: 65px;
+  border-radius: 22px;
+  background: #d2f4ed;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  color: var(--teal);
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 7px;
+}
+
+.welcome h1 {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.welcome p:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ai-status {
+  background: white;
+  padding: 13px 17px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px #00000008;
+  white-space: nowrap;
+}
+
+.ai-status span {
+  font-size: 22px;
+}
+
+.ai-status strong {
+  display: block;
+  font-size: 12px;
+}
+
+.ai-status small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,.86);
+  border: 1px solid white;
+  border-radius: 17px;
+  padding: 19px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.stat-icon.teal { background: #d9f5ef; color: #079b8c; }
+.stat-icon.orange { background: #fff0dc; color: #e69b37; }
+.stat-icon.blue { background: #e2f0ff; color: #398ed0; }
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat-card h2 {
+  font-size: 25px;
+  margin: 4px 0;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* SECTION */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 17px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  margin: 5px 0;
+}
+
+.section-heading p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.secure {
+  background: #e1f5ed;
+  color: #168469;
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* FORM CARDS */
+
+.card {
+  background: rgba(255,255,255,.9);
+  border: 1px solid white;
+  border-radius: 19px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.step {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #e0f5f1;
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.card-heading h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.card-heading p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #dcebe8;
+  background: #f9fcfb;
+  border-radius: 10px;
+  padding: 12px 13px;
+  outline: none;
+  color: var(--text);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #078b8912;
+}
+
+/* UPLOADS */
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 14px;
+}
+
+.upload-card {
+  border: 1px dashed #a9d8d0;
+  background: #f5fbfa;
+  border-radius: 15px;
+  text-align: center;
+  padding: 21px 13px;
+  min-width: 0;
+}
+
+.upload-icon {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.upload-card h4 {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.upload-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  min-height: 48px;
+  margin-bottom: 13px;
+}
+
+.upload-card input {
+  display: none;
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 10px 14px;
+  background: #e0f5f1;
+  color: var(--teal-dark);
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.file-name {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* NOTICE */
+
+.notice {
+  background: #fff8e9;
+  border-left: 4px solid #efb44e;
+  border-radius: 8px;
+  padding: 14px;
+  color: #765d2e;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 17px;
+}
+
+/* BUTTONS */
+
+.generate-panel {
+  background: linear-gradient(110deg, #e0f6f1, #f7fbfa);
+  border: 1px solid white;
+  border-radius: 17px;
+  padding: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.generate-panel h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.generate-panel p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 11px;
+  padding: 14px 19px;
+  background: linear-gradient(110deg, #078b89, #06aaa0);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 15px #078b8930;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 14px;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.error {
+  background: #fff0ef;
+  color: #a43b35;
+}
+
+.success {
+  background: #e6f8ee;
+  color: #19754a;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  padding: 17px;
+  border-radius: 12px;
+  margin: 15px 0;
+  font-size: 12px;
+}
+
+.spinner {
+  width: 23px;
+  height: 23px;
+  border: 3px solid #d9efeb;
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* REPORT */
+
+.report-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.secondary-button {
+  border: 1px solid #b9ddd5;
+  color: var(--teal-dark);
+  background: #eff9f6;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.report-preview {
+  min-height: 350px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 12px;
+  outline: none;
+  line-height: 1.8;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-preview:focus {
+  border-color: var(--teal);
+}
+
+.report-preview h1,
+.report-preview h2,
+.report-preview h3 {
+  margin: 17px 0 9px;
+}
+
+.report-preview p {
+  margin: 8px 0;
+}
+
+.report-preview ul,
+.report-preview ol {
+  padding-left: 24px;
+  margin: 8px 0;
+}
+
+/* RECENT REPORTS */
+
+.recent-item {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.recent-item strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.recent-item small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+}
+
+.empty-state div {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.empty-state h3 {
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 950px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .main {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 20px;
+  }
+
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: .25s;
+    width: 250px;
+    box-shadow: var(--shadow);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 15px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .topbar {
+    gap: 9px;
+  }
+
+  .search {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .ai-pill {
+    display: none;
+  }
+
+  .welcome {
+    padding: 18px;
+    align-items: flex-start;
+  }
+
+  .welcome-content {
+    align-items: flex-start;
+  }
+
+  .robot {
+    width: 48px;
+    height: 48px;
+    font-size: 25px;
+    flex-shrink: 0;
+  }
+
+  .ai-status {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: auto;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .secure {
+    display: none;
+  }
+
+  .generate-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .generate-panel button {
+    width: 100%;
+  }
+
+  .report-preview {
+    padding: 15px;
+  }
+
+  .recent-item {
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">✦</div>
+    <div>
+      <h2>Chacha AI</h2>
+      <small>LAB REPORT STUDIO</small>
+    </div>
+  </div>
+
+  <div class="nav-title">WORKSPACE</div>
+
+  <nav>
+    <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+    <a class="nav-link" href="#create-report"><span>＋</span> Create Lab Report</a>
+    <a class="nav-link" href="#my-reports"><span>▤</span> My Reports</a>
+    <a class="nav-link" href="#guidelines"><span>▧</span> Guidelines</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="help-box">
+      <div>💡</div>
+      <h4>Need assistance?</h4>
+      <p>Get help preparing your laboratory reports.</p>
+      <a href="mailto:support@chachaai.com">Contact Support →</a>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">C</div>
+      <div>
+        <strong>Chacha AI</strong>
+        <small>Lab Report Generator</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+
+<main class="main" id="dashboard">
+
+<header class="topbar">
+  <button class="menu-button" id="menuButton" type="button">☰</button>
+
+  <div class="search">
+    <span>⌕</span>
+    <input type="search" id="searchReports" placeholder="Search reports...">
+  </div>
+
+  <div class="top-actions">
+    <div class="ai-pill">✦ AI Assistant</div>
+    <div class="avatar">C</div>
+  </div>
+</header>
+
+
+<section class="welcome">
+  <div class="welcome-content">
+    <div class="robot">🤖</div>
+    <div>
+      <div class="eyebrow">YOUR ACADEMIC WORKSPACE</div>
+      <h1>Welcome to Chacha AI!</h1>
+      <p>Transform laboratory manuals and experimental data into structured scientific reports.</p>
+    </div>
+  </div>
+
+  <div class="ai-status">
+    <span>✦</span>
+    <div>
+      <strong>AI Assistant</strong>
+      <small>Laboratory reporting</small>
+    </div>
+  </div>
+</section>
+
+
+<section class="stats">
+  <div class="stat-card">
+    <div class="stat-icon teal">▤</div>
+    <div>
+      <small>Total Reports</small>
+      <h2 id="totalReports">0</h2>
+      <p>Reports generated</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon orange">◷</div>
+    <div>
+      <small>Draft Reports</small>
+      <h2 id="draftReports">0</h2>
+      <p>Reports in progress</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon blue">✓</div>
+    <div>
+      <small>Completed</small>
+      <h2 id="completedReports">0</h2>
+      <p>Reports ready for review</p>
+    </div>
+  </div>
+</section>
+
+
+<div class="section-heading" id="create-report">
+  <div>
+    <div class="eyebrow">AI REPORT WORKSPACE</div>
+    <h2>Create a Laboratory Report</h2>
+    <p>Complete the form and upload your laboratory documents.</p>
+  </div>
+  <span class="secure">🔒 Secure workspace</span>
+</div>
+
+
+<form id="reportForm" enctype="multipart/form-data">
+
+<section class="card">
+  <div class="card-heading">
+    <div class="step">01</div>
+    <div>
+      <h3>Student Information</h3>
+      <p>Enter your academic information.</p>
+    </div>
+  </div>
+
+  <div class="form-grid">
+
+    <div class="form-group">
+      <label for="studentName">Full Name *</label>
+      <input id="studentName" name="studentName" required placeholder="Enter full name">
+    </div>
+
+    <div class="form-group">
+      <label for="regNumber">Registration Number *</label>
+      <input id="regNumber" name="regNumber" required placeholder="e.g. ENG/2023/001">
+    </div>
+
+    <div class="form-group">
+      <label for="institution">University / Institution *</label>
+      <input id="institution" name="institution" required placeholder="Institution name">
+    </div>
+
+    <div class="form-group">
+      <label for="department">Department *</label>
+      <input id="department" name="department" required placeholder="Department">
+    </div>
+
+    <div class="form-group">
+      <label for="course">Course / Programme *</label>
+      <input id="course" name="course" required placeholder="Course name">
+    </div>
+
+    <div class="form-group">
+      <label for="academicLevel">Academic Level *</label>
+      <select id="academicLevel" name="academicLevel" required>
+        <option value="">Select level</option>
+        <option>Certificate</option>
+        <option>Diploma</option>
+        <option>Undergraduate</option>
+        <option>Postgraduate</option>
+        <option>Masters</option>
+        <option>PhD</option>
+      </select>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="card">
+  <div class="card-heading">
+    <div class="step">02</div>
+    <div>
+      <h3>Experiment Details</h3>
+      <p>Provide the details of your practical experiment.</p>
+    </div>
+  </div>
+
+  <div class="form-grid">
+
+    <div class="form-group full">
+      <label for="reportTitle">Experiment Title *</label>
+      <input id="reportTitle" name="reportTitle" required placeholder="Enter experiment title">
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Unit / Subject *</label>
+      <input id="subject" name="subject" required placeholder="Enter subject">
+    </div>
+
+    <div class="form-group">
+      <label for="experimentDate">Experiment Date *</label>
+      <input type="date" id="experimentDate" name="experimentDate" required>
+    </div>
+
+    <div class="form-group">
+      <label for="submissionDate">Submission Date</label>
+      <input type="date" id="submissionDate" name="submissionDate">
+    </div>
+
+  </div>
+</section>
+
+
+<section class="card">
+  <div class="card-heading">
+    <div class="step">03</div>
+    <div>
+      <h3>Upload Laboratory Documents</h3>
+      <p>Give the AI the materials needed to prepare your report.</p>
+    </div>
+  </div>
+
+  <div class="upload-grid">
+
+    <div class="upload-card">
+      <div class="upload-icon">📘</div>
+      <h4>Practical Manual *</h4>
+      <p>Upload the practical manual containing the experiment procedure and requirements.</p>
+      <label class="upload-label" for="manual">Choose Manual</label>
+      <input type="file" id="manual" name="manual" accept=".pdf,.doc,.docx,.txt" required>
+      <small class="file-name" id="manualName">No file selected</small>
+    </div>
+
+    <div class="upload-card">
+      <div class="upload-icon">📄</div>
+      <h4>Supporting Documents</h4>
+      <p>Upload additional reference materials, lecture notes and diagrams.</p>
+      <label class="upload-label" for="supportingDocuments">Choose Documents</label>
+      <input type="file" id="supportingDocuments" name="supportingDocuments" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png"
